@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+body {
+  background-color: #f9fafb; /* bg-gray-50 hex */
+  color: #111827; /* text-gray-900 hex */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 覆盖 Tailwind 的默认边框颜色变量，防止 oklch 泄漏 */
+*, ::before, ::after {
+  border-color: #e5e7eb; /* gray-200 hex */
+}
