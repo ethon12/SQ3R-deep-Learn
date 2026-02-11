@@ -887,14 +887,19 @@ export default function App() {
 
   return (
     <div className="flex h-screen w-full bg-[#F3F4F6] overflow-hidden">
-      <div className="w-[400px] flex-shrink-0 bg-white border-r border-gray-200 flex flex-col z-10 shadow-sm">
+      <div className="w-[400px] flex-shrink-0 bg-white border-r border-gray-200 flex flex-col z-10 shadow-sm animate-slide-in-left">
         <div className="p-5 border-b border-gray-100 flex items-center justify-between gap-3">
-          <div className="font-semibold text-lg text-gray-800">SQ3R 学习笔记</div>
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-gray-200 bg-gray-50 text-gray-600 shadow-sm">
+              <BookOpen size={15} />
+            </span>
+            <div className="font-semibold text-lg text-gray-800 truncate">SQ3R 学习笔记</div>
+          </div>
           <div className="text-xs text-gray-400 truncate" title={activeFileName}>{activeFileName}</div>
         </div>
 
         <div className="flex-1 overflow-y-auto p-5 space-y-8 custom-scrollbar">
-          <div className="space-y-3 rounded-lg border border-gray-200 bg-gray-50 p-4">
+          <div className="space-y-3 rounded-lg border border-gray-200 bg-gray-50 p-4 animate-fade-in-up">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-sm font-semibold text-gray-700">
                 <FolderOpen size={16} className="text-gray-500" />
@@ -920,7 +925,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleCreateFolder}
-                  className="inline-flex items-center gap-1 rounded-md border border-gray-300 bg-white px-2 py-1 text-xs text-gray-600 hover:bg-gray-100"
+                  className="ui-lift inline-flex items-center gap-1 rounded-md border border-gray-300 bg-white px-2 py-1 text-xs text-gray-600 hover:bg-gray-100"
                 >
                   <FolderPlus size={12} />
                   新目录
@@ -944,7 +949,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleCreateFile}
-                  className="inline-flex items-center gap-1 rounded-md border border-gray-300 bg-white px-2 py-1 text-xs text-gray-600 hover:bg-gray-100"
+                  className="ui-lift inline-flex items-center gap-1 rounded-md border border-gray-300 bg-white px-2 py-1 text-xs text-gray-600 hover:bg-gray-100"
                 >
                   <FilePlus2 size={12} />
                   新文件
@@ -974,7 +979,7 @@ export default function App() {
                     return (
                       <div
                         key={row.id}
-                        className={`flex items-center border-b border-gray-100 ${
+                        className={`ui-row flex items-center border-b border-gray-100 ${
                           workspace.selectedFolderId === row.id ? 'bg-gray-100' : 'hover:bg-gray-50'
                         }`}
                       >
@@ -1004,7 +1009,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => handleDeleteFolder(row.id)}
-                          className="px-2 text-gray-400 hover:text-red-500"
+                          className="ui-lift px-2 text-gray-400 hover:text-red-500"
                           title="删除目录"
                         >
                           <Trash2 size={12} />
@@ -1016,7 +1021,7 @@ export default function App() {
                   return (
                     <div
                       key={row.id}
-                      className={`flex items-center border-b border-gray-100 ${
+                      className={`ui-row flex items-center border-b border-gray-100 ${
                         workspace.activeFileId === row.id ? 'bg-gray-100' : 'hover:bg-gray-50'
                       }`}
                     >
@@ -1031,7 +1036,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => handleDeleteFile(row.id)}
-                        className="px-2 text-gray-400 hover:text-red-500"
+                        className="ui-lift px-2 text-gray-400 hover:text-red-500"
                         title="删除文件"
                       >
                         <Trash2 size={12} />
@@ -1043,7 +1048,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="space-y-3 rounded-lg border border-gray-200 bg-gray-50 p-4">
+          <div className="space-y-3 rounded-lg border border-gray-200 bg-gray-50 p-4 animate-fade-in-up">
             <div className="flex items-center gap-2 text-sm font-semibold text-gray-700">
               <Cloud size={16} className="text-gray-500" />
               WebDAV 同步
@@ -1087,7 +1092,7 @@ export default function App() {
                 type="button"
                 onClick={handlePullWorkspace}
                 disabled={isCloudBusy}
-                className="inline-flex items-center gap-1 rounded-lg border border-gray-300 bg-white px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
+                className="ui-lift inline-flex items-center gap-1 rounded-lg border border-gray-300 bg-white px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <ArrowDownToLine size={14} />
                 拉取同步
@@ -1096,7 +1101,7 @@ export default function App() {
                 type="button"
                 onClick={handlePushWorkspace}
                 disabled={isCloudBusy}
-                className="inline-flex items-center gap-1 rounded-lg bg-gray-900 px-3 py-2 text-xs font-medium text-white hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-50"
+                className="ui-lift inline-flex items-center gap-1 rounded-lg bg-gray-900 px-3 py-2 text-xs font-medium text-white hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <ArrowUpToLine size={14} />
                 推送同步
@@ -1142,10 +1147,14 @@ export default function App() {
           <hr className="border-gray-100" />
 
           <div className="space-y-6">
-            {STEPS.map((step) => {
+            {STEPS.map((step, index) => {
               const StepIcon = step.icon;
               return (
-                <div key={step.key} className="group">
+                <div
+                  key={step.key}
+                  className="group animate-fade-in-up"
+                  style={{ animationDelay: `${120 + index * 40}ms` }}
+                >
                   <div className="flex items-center gap-2 mb-2 text-gray-800">
                     <div className="p-1.5 bg-gray-100 text-gray-600 rounded-md">
                       <StepIcon size={16} />
@@ -1168,7 +1177,7 @@ export default function App() {
         </div>
       </div>
 
-      <div className="flex-1 flex flex-col relative overflow-hidden bg-[#F3F4F6]">
+      <div className="flex-1 flex flex-col relative overflow-hidden bg-[#F3F4F6] animate-slide-in-right">
         <div className="h-16 px-8 flex-shrink-0 flex items-center justify-between">
           <div className="text-sm text-gray-500">
             <span className="font-medium text-gray-900">实时预览</span> · {activeFileName}
@@ -1177,14 +1186,14 @@ export default function App() {
             <button
               onClick={() => handleExport('image')}
               disabled={isExporting}
-              className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 hover:border-gray-300 transition-all shadow-sm active:scale-95 disabled:opacity-50"
+              className="ui-lift flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 hover:border-gray-300 transition-all shadow-sm active:scale-95 disabled:opacity-50"
             >
               <ImageIcon size={16} /> 存为长图
             </button>
             <button
               onClick={() => handleExport('pdf')}
               disabled={isExporting}
-              className="flex items-center gap-2 px-4 py-2 bg-gray-900 text-white rounded-lg text-sm font-medium hover:bg-gray-800 transition-all shadow-sm active:scale-95 disabled:opacity-50"
+              className="ui-lift flex items-center gap-2 px-4 py-2 bg-gray-900 text-white rounded-lg text-sm font-medium hover:bg-gray-800 transition-all shadow-sm active:scale-95 disabled:opacity-50"
             >
               <Download size={16} /> 导出 PDF
             </button>
@@ -1194,6 +1203,7 @@ export default function App() {
         <div className="flex-1 overflow-y-auto p-8 flex justify-center custom-scrollbar">
           <div
             id="paper-preview"
+            key={activeFile?.id}
             style={{
               width: '794px',
               minHeight: '1123px',
@@ -1203,7 +1213,7 @@ export default function App() {
               padding: '60px',
               boxSizing: 'border-box',
             }}
-            className="origin-top transform scale-[0.6] md:scale-[0.7] lg:scale-[0.85] xl:scale-100 transition-transform duration-300"
+            className="animate-paper-pop origin-top transform scale-[0.6] md:scale-[0.7] lg:scale-[0.85] xl:scale-100 transition-transform duration-300"
           >
             <DocumentContent data={data} />
           </div>
@@ -1212,7 +1222,7 @@ export default function App() {
 
       {notice && (
         <div
-          className={`fixed top-4 left-1/2 z-50 w-fit max-w-[92vw] -translate-x-1/2 rounded-lg border px-3 py-2 text-sm shadow-lg ${
+          className={`animate-toast-in fixed top-4 left-1/2 z-50 w-fit max-w-[92vw] -translate-x-1/2 rounded-lg border px-3 py-2 text-sm shadow-lg ${
             notice.type === 'error'
               ? 'border-red-200 bg-red-50 text-red-700'
               : notice.type === 'success'
